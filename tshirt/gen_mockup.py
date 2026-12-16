@@ -175,6 +175,7 @@ gallery = "".join(
 html = """<!doctype html>
 <meta charset="utf-8">
 <title>T-shirt mockup — colours, stripes, shading</title>
+<meta name="claude:search" content="An interactive t-shirt mockup. Pick a fabric colour from swatches or a colour picker, switch horizontal stripes on in wide or thin breton width, set the stripe and background colours, fade a shading overlay, and change the outline colour. A gallery below shows six ready-made versions. Also known as an apparel mockup, tee colourway tool, or garment flat recolourer.">
 <style>
   :root { color-scheme: light }
   body { margin:0; padding:32px; background:#eceae6; font:14px/1.5 system-ui,-apple-system,sans-serif; color:#2b2b2b }
