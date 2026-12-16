@@ -169,17 +169,17 @@ def make(fab, trim, hem, defs="", pfx="", ink="#0b0b0b", shading="1", literal=Tr
 
 WIDE, BRETON = 34, 20
 VARIANTS = [
-    # file,                  label,                    fabric,     trim,      hem
-    ("tee-white.svg",        "White",                  "#ffffff",  "#ffffff", None),
-    ("tee-red.svg",          "Red",                    "#cf2b2b",  "#cf2b2b", None),
-    ("tee-navy.svg",         "Navy",                   "#1f3c88",  "#1f3c88", None),
-    ("tee-sage.svg",         "Sage",                   "#8aa38b",  "#8aa38b", None),
-    ("tee-mustard.svg",      "Mustard",                "#d9a62e",  "#d9a62e", None),
-    ("tee-charcoal.svg",     "Charcoal",               "#3a3f45",  "#3a3f45", None),
-    ("tee-stripe-red.svg",   "Red stripes",            ("#f7f5f2", "#cf2b2b", WIDE,   6), "#cf2b2b", None),
-    ("tee-stripe-navy.svg",  "Breton navy",            ("#fbfbf9", "#1f3c88", BRETON, 4), "#1f3c88", None),
-    ("tee-stripe-black.svg", "Black stripes",          ("#f5f4f1", "#242424", WIDE,   6), "#242424", None),
-    ("tee-ringer-red.svg",   "Red stripes, solid hem", ("#f7f5f2", "#cf2b2b", WIDE,   6), "#cf2b2b", "#cf2b2b"),
+    # file,                  label,                     fabric,                            trim,      hem
+    ("tee-white.svg",        "White",                   "#ffffff",                         "#ffffff", None),
+    ("tee-red.svg",          "Red",                     "#cf2b2b",                         "#ffffff", None),
+    ("tee-navy.svg",         "Navy",                    "#1f3c88",                         "#ffffff", None),
+    ("tee-sage.svg",         "Sage",                    "#8aa38b",                         "#ffffff", None),
+    ("tee-mustard.svg",      "Mustard",                 "#d9a62e",                         "#ffffff", None),
+    ("tee-charcoal.svg",     "Charcoal",                "#3a3f45",                         "#ffffff", None),
+    ("tee-stripe-red.svg",   "Red stripes",             ("#f7f5f2", "#cf2b2b", WIDE,   6), "#ffffff", None),
+    ("tee-stripe-navy.svg",  "Breton navy",             ("#fbfbf9", "#1f3c88", BRETON, 4), "#ffffff", None),
+    ("tee-stripe-black.svg", "Black stripes",           ("#f5f4f1", "#242424", WIDE,   6), "#ffffff", None),
+    ("tee-ringer-red.svg",   "Red stripes, white hem",  ("#f7f5f2", "#cf2b2b", WIDE,   6), "#ffffff", "#ffffff"),
 ]
 
 def build_all():
@@ -244,7 +244,7 @@ PAGE = """<!doctype html>
 </style>
 
 <h1>T-shirt mockup — one fabric paint, one shading layer</h1>
-<p class="sub">Collar and sleeve cuffs are a separate <code>--trim</code> region, so stripes never run across them. The bottom band follows the fabric unless you switch it to the trim colour.</p>
+<p class="sub">Collar and sleeve cuffs are a separate <code>--trim</code> region, white by default, so stripes never run across them. The bottom band follows the fabric unless you switch it to the trim colour.</p>
 
 <div class="wrap">
   <div id="stage">
@@ -270,8 +270,8 @@ SVG_HERE
     </fieldset>
 
     <fieldset>
-      <legend>Collar &amp; cuffs</legend>
-      <label class="row"><span>Trim colour</span><input type="color" id="trim" value="#cf2b2b"></label>
+      <legend>Collar &amp; cuffs (white by default)</legend>
+      <label class="row"><span>Trim colour</span><input type="color" id="trim" value="#ffffff"></label>
       <div class="seg" id="hem-mode">
         <button data-h="fabric" aria-pressed="true">Hem striped</button>
         <button data-h="trim">Hem solid</button>
@@ -307,12 +307,10 @@ GALLERY
     const fab = mode === 'none' ? solid : 'url(#ui-' + mode + ')';
     svg.style.setProperty('--fabric', fab);
     snip.textContent = '--fabric:' + fab + '; --trim:' +
-      (svg.style.getPropertyValue('--trim') || solid);
+      (svg.style.getPropertyValue('--trim') || '#ffffff');
   }
   document.querySelectorAll('.sw').forEach(b => b.onclick = () => {
     solid = b.dataset.c; mode = 'none';
-    svg.style.setProperty('--trim', solid);
-    document.getElementById('trim').value = solid;
     setPressed('#stripe-mode button', x => x.dataset.m === 'none');
     apply();
   });
@@ -326,10 +324,7 @@ GALLERY
     apply();
   });
   document.getElementById('sfg').oninput = e => {
-    svg.style.setProperty('--stripe-fg', e.target.value);
-    svg.style.setProperty('--trim', e.target.value);
-    document.getElementById('trim').value = e.target.value;
-    apply();
+    svg.style.setProperty('--stripe-fg', e.target.value); apply();
   };
   document.getElementById('sbg').oninput  = e => svg.style.setProperty('--stripe-bg', e.target.value);
   document.getElementById('trim').oninput = e => { svg.style.setProperty('--trim', e.target.value); apply(); };

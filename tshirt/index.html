@@ -35,7 +35,7 @@
 </style>
 
 <h1>T-shirt mockup — one fabric paint, one shading layer</h1>
-<p class="sub">Collar and sleeve cuffs are a separate <code>--trim</code> region, so stripes never run across them. The bottom band follows the fabric unless you switch it to the trim colour.</p>
+<p class="sub">Collar and sleeve cuffs are a separate <code>--trim</code> region, white by default, so stripes never run across them. The bottom band follows the fabric unless you switch it to the trim colour.</p>
 
 <div class="wrap">
   <div id="stage">
@@ -204,8 +204,8 @@
     </fieldset>
 
     <fieldset>
-      <legend>Collar &amp; cuffs</legend>
-      <label class="row"><span>Trim colour</span><input type="color" id="trim" value="#cf2b2b"></label>
+      <legend>Collar &amp; cuffs (white by default)</legend>
+      <label class="row"><span>Trim colour</span><input type="color" id="trim" value="#ffffff"></label>
       <div class="seg" id="hem-mode">
         <button data-h="fabric" aria-pressed="true">Hem striped</button>
         <button data-h="trim">Hem solid</button>
@@ -226,7 +226,7 @@
 </div>
 
 <div class="grid">
-<figure><img src="tee-white.svg" alt="White"><figcaption>White</figcaption></figure><figure><img src="tee-red.svg" alt="Red"><figcaption>Red</figcaption></figure><figure><img src="tee-navy.svg" alt="Navy"><figcaption>Navy</figcaption></figure><figure><img src="tee-sage.svg" alt="Sage"><figcaption>Sage</figcaption></figure><figure><img src="tee-mustard.svg" alt="Mustard"><figcaption>Mustard</figcaption></figure><figure><img src="tee-charcoal.svg" alt="Charcoal"><figcaption>Charcoal</figcaption></figure><figure><img src="tee-stripe-red.svg" alt="Red stripes"><figcaption>Red stripes</figcaption></figure><figure><img src="tee-stripe-navy.svg" alt="Breton navy"><figcaption>Breton navy</figcaption></figure><figure><img src="tee-stripe-black.svg" alt="Black stripes"><figcaption>Black stripes</figcaption></figure><figure><img src="tee-ringer-red.svg" alt="Red stripes, solid hem"><figcaption>Red stripes, solid hem</figcaption></figure>
+<figure><img src="tee-white.svg" alt="White"><figcaption>White</figcaption></figure><figure><img src="tee-red.svg" alt="Red"><figcaption>Red</figcaption></figure><figure><img src="tee-navy.svg" alt="Navy"><figcaption>Navy</figcaption></figure><figure><img src="tee-sage.svg" alt="Sage"><figcaption>Sage</figcaption></figure><figure><img src="tee-mustard.svg" alt="Mustard"><figcaption>Mustard</figcaption></figure><figure><img src="tee-charcoal.svg" alt="Charcoal"><figcaption>Charcoal</figcaption></figure><figure><img src="tee-stripe-red.svg" alt="Red stripes"><figcaption>Red stripes</figcaption></figure><figure><img src="tee-stripe-navy.svg" alt="Breton navy"><figcaption>Breton navy</figcaption></figure><figure><img src="tee-stripe-black.svg" alt="Black stripes"><figcaption>Black stripes</figcaption></figure><figure><img src="tee-ringer-red.svg" alt="Red stripes, white hem"><figcaption>Red stripes, white hem</figcaption></figure>
 </div>
 
 <script>
@@ -241,12 +241,10 @@
     const fab = mode === 'none' ? solid : 'url(#ui-' + mode + ')';
     svg.style.setProperty('--fabric', fab);
     snip.textContent = '--fabric:' + fab + '; --trim:' +
-      (svg.style.getPropertyValue('--trim') || solid);
+      (svg.style.getPropertyValue('--trim') || '#ffffff');
   }
   document.querySelectorAll('.sw').forEach(b => b.onclick = () => {
     solid = b.dataset.c; mode = 'none';
-    svg.style.setProperty('--trim', solid);
-    document.getElementById('trim').value = solid;
     setPressed('#stripe-mode button', x => x.dataset.m === 'none');
     apply();
   });
@@ -260,10 +258,7 @@
     apply();
   });
   document.getElementById('sfg').oninput = e => {
-    svg.style.setProperty('--stripe-fg', e.target.value);
-    svg.style.setProperty('--trim', e.target.value);
-    document.getElementById('trim').value = e.target.value;
-    apply();
+    svg.style.setProperty('--stripe-fg', e.target.value); apply();
   };
   document.getElementById('sbg').oninput  = e => svg.style.setProperty('--stripe-bg', e.target.value);
   document.getElementById('trim').oninput = e => { svg.style.setProperty('--trim', e.target.value); apply(); };

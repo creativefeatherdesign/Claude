@@ -8,8 +8,8 @@ files are ready to drop into anything.
 | region | what it covers |
 |---|---|
 | `--fabric` | body and sleeves — a solid colour **or** a stripe pattern |
-| `--trim` | collar, V-neck ring and both sleeve cuffs — **always solid**, so stripes never run across them |
-| `--hem` | bottom band — follows `--fabric` by default, set it to `var(--trim)` for a ringer look |
+| `--trim` | collar, V-neck ring and both sleeve cuffs — **white by default**, never striped |
+| `--hem` | bottom band — follows `--fabric` by default, set it to `var(--trim)` for a white band too |
 
 Plus `--ink` for the outlines and `--shading` (0–1.4) to fade the overlay.
 
@@ -26,7 +26,7 @@ properties, so one file covers every colourway:
 ```html
 <img src="tee-template.svg">            <!-- white -->
 
-<svg style="--fabric:url(#ui-wide); --trim:#cf2b2b; --hem:var(--trim)"> … </svg>
+<svg style="--fabric:url(#ui-wide); --trim:#ffffff; --hem:var(--trim)"> … </svg>
 ```
 
 Stripe patterns `#ui-wide` and `#ui-thin` are in its `<defs>`; `height` is the
@@ -62,8 +62,8 @@ is 4, 24, 25. They were identified by rendering them in flat colour.
 |---|---|
 | `index.html` | live mockup + gallery |
 | `tee-white / red / navy / sage / mustard / charcoal .svg` | solids |
-| `tee-stripe-red / stripe-navy / stripe-black .svg` | stripes, solid collar and cuffs |
-| `tee-ringer-red.svg` | stripes with the bottom band solid too |
+| `tee-stripe-red / stripe-navy / stripe-black .svg` | stripes, white collar and cuffs |
+| `tee-ringer-red.svg` | stripes with the bottom band white too |
 | `tee-template.svg` | CSS-variable version for the web |
 | `source-tee.svg` | the original artwork, untouched |
 | `gen_mockup.py` | rebuilds everything — `python3 gen_mockup.py` |
