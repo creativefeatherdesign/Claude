@@ -1,59 +1,70 @@
 # T-shirt mockup — recolourable SVG
 
-`index.html` is the live mockup: pick a colour, switch stripes on, change stripe
-colours, fade the shading overlay. Open it in a browser.
+`index.html` is the live mockup: colour, stripes, trim, shading. The `tee-*.svg`
+files are ready to drop into anything.
+
+## Three paintable regions
+
+| region | what it covers |
+|---|---|
+| `--fabric` | body and sleeves — a solid colour **or** a stripe pattern |
+| `--trim` | collar, V-neck ring and both sleeve cuffs — **always solid**, so stripes never run across them |
+| `--hem` | bottom band — follows `--fabric` by default, set it to `var(--trim)` for a ringer look |
+
+Plus `--ink` for the outlines and `--shading` (0–1.4) to fade the overlay.
+
+## Two flavours of file
+
+**`tee-*.svg` — ready to use elsewhere.** Every fill is a plain presentation
+attribute. No CSS, no custom properties, no blend modes. Illustrator, Inkscape,
+Figma, a WordPress/Elementor SVG upload and any print RIP all read them the
+same. To recolour one, search-and-replace the hex.
+
+**`tee-template.svg` — for the web.** Same drawing, but fills are custom
+properties, so one file covers every colourway:
+
+```html
+<img src="tee-template.svg">            <!-- white -->
+
+<svg style="--fabric:url(#ui-wide); --trim:#cf2b2b; --hem:var(--trim)"> … </svg>
+```
+
+Stripe patterns `#ui-wide` and `#ui-thin` are in its `<defs>`; `height` is the
+stripe pitch and the band is a path with a slight sag so it doesn't read as
+ruler-straight.
 
 ## How the recolouring works
 
-`source-tee.svg` is the original Illustrator line art. It paints the whole shirt
-as **one black silhouette**, then covers the inside with white and grey shapes —
-so the "outlines" are just the black backdrop showing through the gaps.
+`source-tee.svg` paints the whole shirt as **one black silhouette**, then covers
+the inside with white and grey shapes — the "outlines" are just the black
+backdrop showing through the gaps.
 
-`gen_mockup.py` rewrites that into something tintable. It reads the original
-`<style>` block and sorts every class by luminance:
+`gen_mockup.py` sorts every class in the original `<style>` by luminance:
+near-white becomes fabric, near-black becomes line work, grey becomes shading.
 
-| original | becomes |
-|---|---|
-| near-white (`#fdfdfd`) | `fill: var(--fabric)` — the swappable paint |
-| grey (`#c8c8c8`, `silver`, `#a4a5a5`) | fabric copy underneath + `#000` at `1 − luminance` |
-| near-black (`#050606` … `#575757`) | `fill: var(--ink)` — line work |
+The grey step is the one that matters: those fold shapes sit **directly on the
+black silhouette**, not on white, so tinting them alone turns them black. Each
+is paired in place with an opaque copy of whichever region it belongs to —
+same z-order, same coverage as the original, but now it follows the colour.
 
-The grey step matters: those fold shapes sit **directly on the black
-silhouette**, not on white. Tinting them alone turns them black, so each one is
-paired in place with an opaque fabric copy underneath — same z-order, same
-coverage as the original, but now it follows the fabric colour.
+Shading is pure black at alpha, which is arithmetically identical to a multiply
+blend: it darkens any colour without shifting its hue, so nothing needs
+`mix-blend-mode`. On top sits a `#shading` group (side falloff, chest light,
+sleeve volume, armpit and collar shadows, drape folds, hem falloff) clipped to
+the union of the painted paths, so highlights never wash out the line work.
 
-Because the shading is pure black at alpha, it darkens any colour without
-shifting its hue (black-at-alpha is arithmetically identical to a multiply
-blend), so no `mix-blend-mode` is needed and it renders the same in browsers,
-Illustrator, Inkscape and a WordPress/Elementor SVG upload.
-
-On top sits a `#shading` group — side falloff, chest light, sleeve volume,
-armpit and collar shadows, drape folds, hem falloff — clipped to the union of
-the fabric paths so highlights never wash out the black line work.
-
-## Using it
-
-```html
-<svg style="--fabric:#1f3c88; --ink:#0b0b0b; --shading:1"> … </svg>
-```
-
-- solid colour → `--fabric: #1f3c88`
-- stripes → `--fabric: url(#ui-wide)` (edit the `<pattern>` in `<defs>`:
-  `height` is the stripe pitch, the `<path>` is the band, drawn with a slight
-  sag so it doesn't look ruler-straight)
-- `--shading: 0` turns the overlay off, `1.4` doubles down
-- `--ink` lightens the outlines for dark fabrics
-
-Ids are prefixed per file (`v0-`, `v1-` …) so several of these can be inlined on
-one page without colliding.
+Collar and cuffs are path indices 6, 8, 12, 20–23 in source order; the hem band
+is 4, 24, 25. They were identified by rendering them in flat colour.
 
 ## Files
 
 | | |
 |---|---|
 | `index.html` | live mockup + gallery |
-| `v-white / v-stripe-red / v-stripe-navy / v-red / v-sage / v-charcoal .svg` | ready-made versions |
+| `tee-white / red / navy / sage / mustard / charcoal .svg` | solids |
+| `tee-stripe-red / stripe-navy / stripe-black .svg` | stripes, solid collar and cuffs |
+| `tee-ringer-red.svg` | stripes with the bottom band solid too |
+| `tee-template.svg` | CSS-variable version for the web |
 | `source-tee.svg` | the original artwork, untouched |
-| `gen_mockup.py` | rebuilds every version — `python3 gen_mockup.py` |
+| `gen_mockup.py` | rebuilds everything — `python3 gen_mockup.py` |
 | `hand-drawn/` | earlier from-scratch tee (bezier silhouette, same shading idea) |
